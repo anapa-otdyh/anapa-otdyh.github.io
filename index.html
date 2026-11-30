@@ -112,6 +112,10 @@ tr.cat td{background:#f9fbfc;font-weight:800;color:var(--sea);text-align:left}
 .clist a{color:#fff;font-weight:700;text-decoration:none}
 .clist .lbl{opacity:.75;display:block;font-size:.85rem}
 .pnum{font-size:1.35rem;font-weight:800}
+/* ===== ЛАЙТБОКС ===== */
+#lightbox{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:9999;align-items:center;justify-content:center;cursor:zoom-out}
+#lightbox.active{display:flex}
+#lightbox img{max-width:92%;max-height:92%;box-shadow:0 0 30px rgba(0,0,0,.7)}
 </style>
 </head>
 <body>
@@ -418,6 +422,32 @@ function sendWA(){
   window.open('https://wa.me/79183811641?text='+encodeURIComponent(msg),'_blank');
   alert('Заявка отправлена! Мы скоро с вами свяжемся.');
 }
+</script>
+<div id="lightbox"><img src="" alt=""></div>
+
+<script>
+function bindZoom(zone, img){
+  zone.style.cursor = 'zoom-in';
+  zone.addEventListener('click', function(){
+    var lb = document.getElementById('lightbox');
+    lb.querySelector('img').src = img.getAttribute('data-full') || img.src;
+    lb.classList.add('active');
+  });
+}
+document.querySelectorAll('.imgzone').forEach(function(z){
+  var img = z.querySelector('img.cover');
+  if(img) bindZoom(z, img);
+});
+document.querySelectorAll('.slot').forEach(function(s){
+  var img = s.querySelector('img');
+  if(img) bindZoom(s, img);
+});
+document.getElementById('lightbox').addEventListener('click', function(){
+  this.classList.remove('active');
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') document.getElementById('lightbox').classList.remove('active');
+});
 </script>
 </body>
 </html>
